@@ -1,5 +1,5 @@
 import { Router } from 'express';
-
+import { Salary } from '../models/Salary.js';
 /**
  * Creates the routes for /api/salaries.
  * Each salary is { id, date, amount }.
@@ -11,23 +11,46 @@ export function salaryRoutes(ledger) {
   const router = Router();
 
   // TODO: Respond with all salaries (200).
-  router.get('/', notImplemented);
+  router.get('/', (req, res) => {
+    res.status(200).json(ledger.getAllSalaries());
+  });
 
   // TODO: Respond with the salary with the given id (200), or 404 if not found.
-  router.get('/:id', notImplemented);
+  router.get('/:id', (req, res) => {
+    const salary = ledger.getSalary(req.params.id);
+    if (!salary) {
+      res.status(404).json({ error: `Salary with id ${req.params.id} not found` });
+      return;
+    }
+    res.json(salary);
+  });
 
   // TODO: Build a Salary from the request body, add it to the ledger,
   //       and respond with the saved salary (201).
-  router.post('/', notImplemented);
+  router.post('/', (req, res) => {
+    const salary = ledger.addSalary(Salary(req.body));
+    res.status(201).json(salary);
+  });
 
   // TODO: Build a Salary from the request body, update the salary with
   //       the given id, and respond with it (200), or 404 if not found.
-  router.put('/:id', notImplemented);
+  router.put('/:id', (req, res) => {
+    const salary = ledger.updateSalary(req.params.id, toSalary(req.body));
+    if (!salary) {
+      res.status(404).json({ error: `Salary with id ${req.params.id} not found` });
+      return;
+    }
+    res.json(salary);
+  });
 
   // TODO: Delete the salary with the given id and respond with 204,
   //       or 404 if not found.
-  router.delete('/:id', notImplemented);
-
+  router.delete('/:id', (req, res) => {
+    if (!ledger.deleteSalary(req.params.id)) {
+      res.status(404).json({ error: `Salary with id ${req.params.id} not found` });
+    }
+    res.status(204).end();
+  });
   return router;
 }
 
@@ -35,6 +58,10 @@ export function salaryRoutes(ledger) {
  * Placeholder handler for routes that are not built yet.
  * Remove once every route above is implemented.
  */
-function notImplemented(req, res) {
-  res.status(501).json({ error: `${req.method} ${req.originalUrl} is not implemented yet` });
+function toSalary(body = {}) {
+  return new Salary({
+    id: body.id,
+    date: body.date,
+    amount: body.amount
+  });
 }

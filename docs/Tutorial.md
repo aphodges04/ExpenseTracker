@@ -41,7 +41,6 @@ Open the Extensions view (`Ctrl+Shift+X`), search for each of these and click **
 
 - **Vitest**: run and debug tests from the Testing panel
 - **ESLint**: shows code problems as you type
-
 ### Run the app
 
 From the repo folder (the one with `package.json`):
