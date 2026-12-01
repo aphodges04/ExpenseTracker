@@ -13,7 +13,14 @@ export function summaryRoutes(summaryService) {
   // TODO: Respond with the totals from summaryService.getSummary() (200):
   //       { salary, basic, extra, total, savings }
   router.get('/', (req, res) => {
-    res.status(501).json({ error: 'GET /api/summary is not implemented yet' });
+    const summary = summaryService.getSummary();
+    res.status(200).json({
+      salary: summary.salary,
+      basic: summary.basic,
+      extra: summary.extra,
+      total: summary.total,
+      savings: summary.savings
+    })
   });
 
   return router;
