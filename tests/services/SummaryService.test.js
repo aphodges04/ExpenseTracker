@@ -1,5 +1,4 @@
-import { expect } from 'vitest';
-import { describe, it } from 'vitest';
+import { expect, describe, it } from 'vitest';
 import { SummaryService } from '../../src/services/SummaryService.js';
 import { Expense } from '../../src/models/Expense.js';
 import { Salary } from '../../src/models/Salary.js';

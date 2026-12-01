@@ -7,8 +7,8 @@ export class SummaryService {
    * @param {import('../repositories/Ledger.js').Ledger} salaries - Ledger of salaries.
    */
   constructor(expenses, salaries) {
-    this.expenses = expenses;
-    this.salaries = salaries;
+    this.expenses = expenses.findAll();
+    this.salaries = salaries.findAll();
   }
 
   /**
